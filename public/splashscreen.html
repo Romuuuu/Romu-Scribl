@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Romu Scribl Launching</title>
+  <style>
+    :root {
+      --color-bg: #141416;
+      --color-text: #FAFAFA;
+      --color-accent: #E53935;
+    }
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background-color: transparent;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .splash-container {
+      width: 100%;
+      height: 100%;
+      background: var(--color-bg);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      position: relative;
+    }
+    .logo {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--color-text);
+      letter-spacing: -1px;
+      margin-bottom: 8px;
+    }
+    .logo-accent {
+      color: var(--color-accent);
+    }
+    .subtitle {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.5);
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .loader {
+      margin-top: 40px;
+      width: 40px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 2px;
+      overflow: hidden;
+      position: relative;
+    }
+    .loader-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 50%;
+      background: var(--color-accent);
+      border-radius: 2px;
+      animation: load 1.5s infinite ease-in-out;
+    }
+    @keyframes load {
+      0% { left: -50%; }
+      100% { left: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="splash-container">
+    <img src="/splash_logo.png" alt="Romu Scribl Logo" style="max-width: 200px; height: auto; margin-bottom: 16px;" onerror="this.style.display='none'; document.getElementById('fallback-logo').style.display='block';" />
+    <div id="fallback-logo" class="logo" style="display: none;">Romu <span class="logo-accent">Scribl</span></div>
+    <div class="subtitle">Creative Suite</div>
+    <div class="loader">
+      <div class="loader-fill"></div>
+    </div>
+    <div style="position: absolute; bottom: 20px; font-size: 11px; color: rgba(255, 255, 255, 0.4); font-weight: 500; letter-spacing: 0.5px;">
+      Developed by Martin Creative Cloud
+    </div>
+  </div>
+</body>
+</html>

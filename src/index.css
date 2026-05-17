@@ -1,0 +1,356 @@
+@import "tailwindcss";
+
+/* ============================================
+   ROMU SCRIBL — Design System
+   ============================================ */
+
+@theme {
+  /* Color Palette - Deep Dark with Warm Accents */
+  --color-bg-primary: #0A0B0D;
+  --color-bg-secondary: #1C1F26;
+  --color-bg-surface: #252830;
+  --color-bg-elevated: #2D313A;
+  --color-bg-hover: #353A45;
+  --color-bg-active: #3E4450;
+
+  /* Brand */
+  --color-accent: #f0a030;
+  --color-accent-hover: #ffb347;
+  --color-accent-muted: #f0a03025;
+
+  /* Text */
+  --color-text-primary: #e8e6e3;
+  --color-text-secondary: #8a8a9a;
+  --color-text-muted: #55556a;
+  --color-text-inverse: #0c0c12;
+
+  /* Highlighter Colors */
+  --color-highlight-red: #ff4d6a;
+  --color-highlight-blue: #4da6ff;
+  --color-highlight-yellow: #ffd84d;
+  --color-highlight-green: #4dff88;
+
+  /* Status Colors */
+  --color-status-draft: #ffd84d;
+  --color-status-done: #4dff88;
+  --color-status-recorded: #b44dff;
+
+  /* Borders */
+  --color-border: #2a2a3d;
+  --color-border-subtle: #1e1e30;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.6);
+  --shadow-glow: 0 0 20px rgba(240, 160, 48, 0.15);
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+
+  /* Spacing */
+  --sidebar-width: 280px;
+  --sidebar-collapsed-width: 60px;
+  --topbar-height: 48px;
+
+  /* Animation */
+  --transition-fast: 120ms ease;
+  --transition-normal: 200ms ease;
+  --transition-smooth: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Border Radius - Softer UI */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+}
+
+/* ============================================
+   Base Styles
+   ============================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Prevent text selection on UI elements */
+.no-select {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ============================================
+   Custom Scrollbar
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-bg-hover);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+/* ============================================
+   Highlight Marks (Editor)
+   ============================================ */
+
+mark[data-color="red"] {
+  background-color: rgba(255, 77, 106, 0.25);
+  color: var(--color-highlight-red);
+  border-radius: 2px;
+  padding: 0 2px;
+}
+
+mark[data-color="blue"] {
+  background-color: rgba(77, 166, 255, 0.2);
+  color: var(--color-highlight-blue);
+  border-radius: 2px;
+  padding: 0 2px;
+}
+
+mark[data-color="yellow"] {
+  background-color: rgba(255, 216, 77, 0.2);
+  color: var(--color-highlight-yellow);
+  border-radius: 2px;
+  padding: 0 2px;
+}
+
+mark[data-color="green"] {
+  background-color: rgba(77, 255, 136, 0.2);
+  color: var(--color-highlight-green);
+  border-radius: 2px;
+  padding: 0 2px;
+}
+
+/* ============================================
+   Animations
+   ============================================ */
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(240, 160, 48, 0); }
+  50% { box-shadow: 0 0 12px 2px rgba(240, 160, 48, 0.2); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease forwards;
+}
+
+.animate-slide-left {
+  animation: slideInLeft 0.25s ease forwards;
+}
+
+.animate-slide-right {
+  animation: slideInRight 0.25s ease forwards;
+}
+
+/* ============================================
+   Editor Styles
+   ============================================ */
+
+.editor-content {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--color-text-primary);
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  outline: none;
+  min-height: calc(100vh - var(--topbar-height) - 80px);
+  padding: 2rem 3rem;
+  caret-color: var(--color-accent);
+}
+
+.editor-content:empty::before {
+  content: "Start writing your script...";
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+/* ============================================
+   Utility Classes
+   ============================================ */
+
+.glass {
+  background: rgba(26, 26, 40, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border-subtle);
+}
+
+.btn-primary {
+  background: var(--color-accent);
+  color: var(--color-text-inverse);
+  font-weight: 600;
+  padding: 0.5rem 1.25rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn-primary:hover {
+  background: var(--color-accent-hover);
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-text-secondary);
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn-ghost:hover {
+  background: var(--color-bg-hover);
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
+}
+
+.input-field {
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  font-size: 14px;
+  outline: none;
+  transition: border-color var(--transition-fast);
+  width: 100%;
+}
+
+.input-field:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-muted);
+}
+
+.input-field::placeholder {
+  color: var(--color-text-muted);
+}
+
+/* ============================================
+   Dashboard & Card Styles
+   ============================================ */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  padding: 2rem;
+}
+
+.script-card {
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.script-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-border-subtle);
+  box-shadow: var(--shadow-md);
+  background: var(--color-bg-surface);
+}
+
+.script-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.script-card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 0.25rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.script-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+
+.tag-badge {
+  background: var(--color-bg-elevated);
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--color-text-muted);
+  gap: 1.5rem;
+}
